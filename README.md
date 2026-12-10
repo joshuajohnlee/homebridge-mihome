@@ -3,10 +3,7 @@
   <img src="https://github.com/homebridge/branding/raw/master/logos/homebridge-wordmark-logo-vertical.png" width="150">
 </p>
 
-# MiHome Gateway Platform Plugin
-[![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-
-Energenie MiHome gateway plugin for [Homebridge](https://github.com/nfarina/homebridge).
+This version of the plugin has been forked from (jamesrodda's version)[https://github.com/jamesrodda/homebridge-mihomegateway] with a view to providing new updates.
 
 # Installation
 1. Install Homebridge using: `npm install -g homebridge`
@@ -15,11 +12,6 @@ Energenie MiHome gateway plugin for [Homebridge](https://github.com/nfarina/home
 
 # Updating
 - `npm update -g homebridge-mihomegateway`
-
-# Configuration
-Currently, the setup is a bit convoluted - sorry about that!
-
-This will all be automated in upcoming releases but for now a bit of manual work is required.
 
 ## Sample Configuration
 ```json
@@ -37,9 +29,7 @@ This will all be automated in upcoming releases but for now a bit of manual work
 - `token` - [optional] the api key token obtained during authentication
 - `baseUrl` - [optional] an override for the MiHome API URL
 
-## TODO
-- [ ] Add additional device types (currently only supports light switches)
-- [ ] Automate registration
 
 ## Credits
-- Adrian Rudman for [homebridge-platform-wemo](https://github.com/rudders/homebridge-platform-wemo) which I based this plugin on
+- jamesrodda for [homebridge-mihomegateway](https://github.com/jamesrodda/homebridge-mihomegateway) which I have based this version on
+- Adrian Rudman for [homebridge-platform-wemo](https://github.com/rudders/homebridge-platform-wemo) which jamesrodda based the original plugin on
