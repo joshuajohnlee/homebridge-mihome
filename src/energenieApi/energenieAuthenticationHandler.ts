@@ -9,9 +9,9 @@ export class EnergenieAuthenticationHandler extends BasicCredentialHandler {
   }
 
   prepareRequest(options: any): void {
-    super.password = this.tokenAccessor();
+    this.password = this.tokenAccessor();
 
-    if (super.password === '') {
+    if (this.password === '') {
       throw 'Ensure auth() is called before making requests';
     }
 

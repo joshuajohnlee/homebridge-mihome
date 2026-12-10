@@ -1,7 +1,7 @@
 import type { PlatformAccessory, CharacteristicValue, CharacteristicSetCallback, CharacteristicGetCallback } from 'homebridge';
 
 import { MANUFACTURER, APP_MATCHING_IDENTIFIER } from '../settings';
-import { MiHomeGatewayPlatform } from '../platform';
+import { MiHomeNextPlatform } from '../platform';
 
 /**
  * Platform Accessory
@@ -11,7 +11,7 @@ import { MiHomeGatewayPlatform } from '../platform';
 export abstract class MiHomePlatformAccessory {
 
   constructor(
-    protected readonly platform: MiHomeGatewayPlatform,
+    protected readonly platform: MiHomeNextPlatform,
     protected readonly accessory: PlatformAccessory,
   ) {
 
@@ -42,7 +42,7 @@ export abstract class MiHomePlatformAccessory {
       callback(null, name);
     } catch (err) {
       this.platform.log.error('Error getting Characteristic Name ->', err);
-      callback(err);
+      callback(err instanceof Error ? err : new Error(String(err)));
     }
   }
 
@@ -51,7 +51,6 @@ export abstract class MiHomePlatformAccessory {
    * These are sent when the user changes the state of an accessory, for example, turning on a Switch.
    */
   async setOn(value: CharacteristicValue, callback: CharacteristicSetCallback) {
-    
     try {
       await this.platform.EnergenieApi.toggleSocketPower(this.accessory.context.device.id, value === true);
 
@@ -60,14 +59,14 @@ export abstract class MiHomePlatformAccessory {
       callback(null);
     } catch (err) {
       this.platform.log.error('Error setting Characteristic On ->', value, err);
-      callback(err);
+      callback(err instanceof Error ? err : new Error(String(err)));
     }
   }
 
   /**
    * Handle the "GET" requests from HomeKit
    * These are sent when HomeKit wants to know the current state of the accessory.
-   * 
+   *
    * The Energenie API doesn't actually return an accurate value for power_state.
    * If the switch is toggled phsyically or via another route, for example; Alexa,
    * the new value is not reported by the API.
@@ -89,7 +88,7 @@ export abstract class MiHomePlatformAccessory {
       }
     } catch (err) {
       this.platform.log.error('Error getting Characteristic On ->', err);
-      callback(err);
+      callback(err instanceof Error ? err : new Error(String(err)));
     }
   }
 

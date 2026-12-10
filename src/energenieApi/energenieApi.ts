@@ -1,12 +1,14 @@
+// Module imports
 import { RestClient, IRestResponse } from 'typed-rest-client';
-import { SubDevice, UserProfile } from './models';
-import { ApiResponse, ApiStatus } from './apiTypes';
 import { HttpCodes, HttpClient } from 'typed-rest-client/HttpClient';
 import { Logger } from 'homebridge';
-import { EnergenieAuthenticationHandler } from './energenieAuthenticationHandler';
 import { BasicCredentialHandler } from 'typed-rest-client/Handlers';
 import { IHttpClientResponse } from 'typed-rest-client/Interfaces';
 import { getUrl } from 'typed-rest-client/Util';
+// In project imports
+import { SubDevice, UserProfile } from './models';
+import { ApiResponse, ApiStatus } from './apiTypes';
+import { EnergenieAuthenticationHandler } from './energenieAuthenticationHandler';
 import { UnauthorisedError } from './errors';
 
 export class EnergenieApi {

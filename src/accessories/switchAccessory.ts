@@ -1,4 +1,4 @@
-import { MiHomeGatewayPlatform } from '../platform';
+import { MiHomeNextPlatform } from '../platform';
 import { Service, PlatformAccessory, CharacteristicEventTypes } from 'homebridge';
 
 import { UPDATE_STATE_INTERVAL } from '../settings';
@@ -8,7 +8,7 @@ export class SwitchAccessory extends MiHomePlatformAccessory {
   protected service: Service;
 
   constructor(
-    platform: MiHomeGatewayPlatform,
+    platform: MiHomeNextPlatform,
     accessory: PlatformAccessory,
   ) {
 
@@ -42,7 +42,7 @@ export class SwitchAccessory extends MiHomePlatformAccessory {
   /**
    * Update the state of a Characteristic asynchronously instead
    * of using the `on('get')` handlers.
-   * 
+   *
    * Here we update the on / off state using
    * the `updateCharacteristic` method.
    */
