@@ -1,4 +1,4 @@
-This version of the plugin has been forked from (jamesrodda's version)[https://github.com/jamesrodda/homebridge-mihomegateway] with a view to providing new updates.
+This version of the plugin has been forked from [jamesrodda's version](https://github.com/jamesrodda/homebridge-mihomegateway) with a view to providing new updates.
 
 # Installation
 1. Install Homebridge using: `npm install -g homebridge`
