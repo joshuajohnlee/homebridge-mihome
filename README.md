@@ -1,8 +1,3 @@
-<p align="center">
-  <img src="branding/mihome-logo.png" width="200">
-  <img src="https://github.com/homebridge/branding/raw/master/logos/homebridge-wordmark-logo-vertical.png" width="150">
-</p>
-
 This version of the plugin has been forked from (jamesrodda's version)[https://github.com/jamesrodda/homebridge-mihomegateway] with a view to providing new updates.
 
 # Installation
